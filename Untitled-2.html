@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حصالة بيتنا - إدارة المال بذكاء للعائلة العراقية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .active-tab {
+            background-color: #0D9488;
+            color: white;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-teal-600">حصالة بيتنا</h1>
+            <div class="hidden md:flex space-x-8 space-x-reverse">
+                <a href="#problem" class="text-slate-600 hover:text-teal-600">المشكلة</a>
+                <a href="#features" class="text-slate-600 hover:text-teal-600">المميزات</a>
+                <a href="#demo" class="text-slate-600 hover:text-teal-600">نموذج حي</a>
+                <a href="#business" class="text-slate-600 hover:text-teal-600">نموذج الربح</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-bold text-teal-700 mb-4">تمكين العائلات العراقية لمستقبل مالي أفضل</h2>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">تطبيق يجمع بين التخطيط المالي الذكي للكبار والتعليم المالي الممتع للأطفال، كل ذلك في مكان واحد.</p>
+        </section>
+
+        <section id="problem" class="mb-20">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold mb-2">الفجوة المالية في الأسرة</h3>
+                <p class="text-slate-500">قمنا بتحديد التحديات الأساسية التي تواجه العائلات في إدارة شؤونها المالية اليومية وتعليم أطفالها.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-slate-200">
+                    <h4 class="text-2xl font-bold text-red-500 mb-4">المشكلة</h4>
+                    <ul class="space-y-3 list-disc list-inside text-slate-700">
+                        <li>صعوبة تتبع المصروفات اليومية والنفقات غير المتوقعة.</li>
+                        <li>غياب الوعي المالي لدى الأطفال وعدم فهمهم لقيمة الادخار.</li>
+                        <li>تراكم الفواتير والديون بسبب نقص التخطيط المسبق.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-slate-200">
+                    <h4 class="text-2xl font-bold text-green-500 mb-4">الحل المقترح</h4>
+                    <p class="text-slate-700">تطبيق "حصالة بيتنا" هو الحل الشامل الذي يسد هذه الفجوة. نوفر أدوات سهلة للكبار لإدارة ميزانيتهم بفعالية، وفي نفس الوقت نقدم تجربة تفاعلية وممتعة للأطفال لتعلم أساسيات المال والادخار من خلال الألعاب والمكافآت.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="mb-20">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold mb-2">مصمم لكل فرد في العائلة</h3>
+                 <p class="text-slate-500 max-w-2xl mx-auto">يقدم تطبيقنا مجموعة متكاملة من الميزات المصممة خصيصًا لتلبية احتياجات كل من أولياء الأمور والأطفال. استكشف كيف نساعد كل طرف على تحقيق أهدافه المالية.</p>
+            </div>
+
+            <div class="flex justify-center mb-8">
+                <button id="adults-btn" class="active-tab text-lg font-semibold py-2 px-6 rounded-r-lg transition-colors duration-300">للكبار</button>
+                <button id="kids-btn" class="bg-white text-lg font-semibold py-2 px-6 rounded-l-lg transition-colors duration-300">للأطفال</button>
+            </div>
+
+            <div id="adults-features">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-slate-200">
+                        <div class="text-4xl mb-4">📊</div>
+                        <h5 class="text-xl font-bold mb-2">تتبع المصروفات</h5>
+                        <p class="text-slate-600">واجهة بسيطة لتسجيل النفقات اليومية وتصنيفها مع رسوم بيانية توضيحية.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-slate-200">
+                        <div class="text-4xl mb-4">🎯</div>
+                        <h5 class="text-xl font-bold mb-2">إدارة الميزانية</h5>
+                        <p class="text-slate-600">حدد سقفًا للمصروفات الشهرية واحصل على تنبيهات عند الاقتراب منه.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-slate-200">
+                         <div class="text-4xl mb-4">🔔</div>
+                        <h5 class="text-xl font-bold mb-2">تنبيهات الفواتير</h5>
+                        <p class="text-slate-600">لا تفوت أي موعد دفع بعد الآن مع نظام تذكير ذكي لجميع فواتيرك.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kids-features" class="hidden">
+                 <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-slate-200">
+                        <div class="text-4xl mb-4">🐷</div>
+                        <h5 class="text-xl font-bold mb-2">حصّالتي الافتراضية</h5>
+                        <p class="text-slate-600">مكان آمن وممتع للأطفال لجمع مصروفهم وتتبع نمو مدخراتهم.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-slate-200">
+                        <div class="text-4xl mb-4">🌟</div>
+                        <h5 class="text-xl font-bold mb-2">المهام والمكافآت</h5>
+                        <p class="text-slate-600">يمكن للآباء تحديد مهام منزلية، وعند إنجازها يحصل الطفل على مكافآت مالية.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-slate-200">
+                        <div class="text-4xl mb-4">🚀</div>
+                        <h5 class="text-xl font-bold mb-2">تحقيق الأهداف</h5>
+                        <p class="text-slate-600">مساعدة الأطفال على تحديد أهداف مالية (كلعبة جديدة) وتتبع تقدمهم نحوها.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="demo" class="mb-20 bg-white p-8 rounded-xl shadow-lg border border-slate-200">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-bold mb-2">شاهد كيف يعمل</h3>
+                <p class="text-slate-500">هذا مثال تفاعلي لكيفية عرض التطبيق لميزانية الأسرة الشهرية، مما يساعد على فهم أين تذهب الأموال.</p>
+            </div>
+            <div class="chart-container">
+                <canvas id="budgetChart"></canvas>
+            </div>
+        </section>
+
+        <section id="business" class="text-center">
+            <h3 class="text-3xl font-bold mb-2">نموذج الربح والاستمرارية</h3>
+            <p class="text-slate-500 max-w-2xl mx-auto mb-12">لضمان استمرارية التطبيق وتطويره، نعتمد على نموذج عمل متنوع ومستدام.</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200">
+                    <h5 class="text-xl font-bold mb-2">الاشتراك المميز</h5>
+                    <p class="text-slate-600">نسخة مجانية بميزات أساسية، واشتراك شهري/سنوي لفتح ميزات متقدمة كتقارير مفصلة وأهداف غير محدودة.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200">
+                    <h5 class="text-xl font-bold mb-2">الشراكات</h5>
+                    <p class="text-slate-600">التعاون مع البنوك والمؤسسات المالية لتقديم عروض وخدمات حصرية لمستخدمي التطبيق.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200">
+                    <h5 class="text-xl font-bold mb-2">محتوى تعليمي</h5>
+                    <p class="text-slate-600">تقديم دورات مالية مبسطة أو استشارات مدفوعة داخل التطبيق بالتعاون مع خبراء ماليين.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-white mt-20 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 حصالة بيتنا. كل الحقوق محفوظة.</p>
+            <p>تم تصميمه لتمكين مستقبل مالي مشرق للعائلات في العراق.</p>
+        </div>
+    </footer>
+
+    <script>
+        const adultsBtn = document.getElementById('adults-btn');
+        const kidsBtn = document.getElementById('kids-btn');
+        const adultsFeatures = document.getElementById('adults-features');
+        const kidsFeatures = document.getElementById('kids-features');
+
+        adultsBtn.addEventListener('click', () => {
+            adultsFeatures.classList.remove('hidden');
+            kidsFeatures.classList.add('hidden');
+            adultsBtn.classList.add('active-tab');
+            adultsBtn.classList.remove('bg-white');
+            kidsBtn.classList.remove('active-tab');
+            kidsBtn.classList.add('bg-white');
+        });
+
+        kidsBtn.addEventListener('click', () => {
+            kidsFeatures.classList.remove('hidden');
+            adultsFeatures.classList.add('hidden');
+            kidsBtn.classList.add('active-tab');
+            kidsBtn.classList.remove('bg-white');
+            adultsBtn.classList.remove('active-tab');
+            adultsBtn.classList.add('bg-white');
+        });
+
+        const ctx = document.getElementById('budgetChart').getContext('2d');
+        const budgetChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['الطعام', 'الفواتير', 'المواصلات', 'التعليم', 'الترفيه', 'الادخار'],
+                datasets: [{
+                    label: 'توزيع الميزانية',
+                    data: [35, 20, 15, 10, 10, 10],
+                    backgroundColor: [
+                        '#14B8A6',
+                        '#0891B2',
+                        '#0EA5E9',
+                        '#6366F1',
+                        '#8B5CF6',
+                        '#F59E0B'
+                    ],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                family: 'Tajawal',
+                                size: 14
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== null) {
+                                    label += context.parsed + '%';
+                                }
+                                return label;
+                            }
+                        },
+                        bodyFont: { family: 'Tajawal' },
+                        titleFont: { family: 'Tajawal' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
